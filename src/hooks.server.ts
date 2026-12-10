@@ -1,3 +1,6 @@
+// First, so the log lines written while the other modules load are kept in the log cache too (GET /monitoring/log-cache)
+import '$lib/server/monitoring/capture';
+import { requestTelemetry, startTelemetry } from '$lib/server/monitoring';
 import { createLogger } from '$lib/utils/logger';
 const logger = createLogger('HooksServer');
 import type { Handle } from '@sveltejs/kit';
@@ -49,6 +52,9 @@ function resolveSessionSecret(): string {
 	logger.warn('SESSION_SECRET is not set (or too short). Using an insecure development default.');
 	return 'ogcr-app-insecure-dev-session-secret';
 }
+
+// Telemetry for GET /monitoring/telemetry: this app's requests and its calls to OBP-API
+startTelemetry('ogcr-app', publicEnv.PUBLIC_OBP_BASE_URL);
 
 // Startup scripts
 checkServerPort();
@@ -205,6 +211,7 @@ const checkAuthorization: Handle = async ({ event, resolve }) => {
 // Init SvelteKitSessions. The liveness probes come first, so they answer without a session or a login.
 export const handle: Handle = sequence(
 	livenessHandle,
+	requestTelemetry,
 	sveltekitSessionHandle({
 		name: 'ogcr-app-connect.sid',
 		secret: sessionSecret,
