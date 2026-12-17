@@ -44,3 +44,6 @@ npm-debug.log*
 
 # Zed editor settings, which open_dev_env writes for each project
 .zed/
+
+# Not tracked, ignored on 2026-12-17 by commands/_helpers/ignore_untracked.sh
+/input_ideas/
