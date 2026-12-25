@@ -3,6 +3,18 @@
  "calls": [
   {
    "verb": "GET",
+   "path": "/obp/v7.0.0/banks/SYS/my/roles/ROLE_NAME",
+   "source": "src/lib/server/monitoring/obpRoleCheck.ts",
+   "needles": [
+    "`${obpApiHost}/obp/v7.0.0/banks/SYS/my/roles/${encodeURIComponent(role)}`,"
+   ],
+   "reads": [
+    "allowed"
+   ],
+   "note": "Decides who may read /monitoring. allowed is documented by OBP-API build 41e02b3; k8s.openbankproject.com at 474d4bc does not return it, so there every caller is refused."
+  },
+  {
+   "verb": "GET",
    "path": "/obp/v5.1.0/root",
    "source": "src/hooks.server.ts",
    "needles": [
@@ -875,6 +887,61 @@
   }
  ],
  "unversioned_calls": [
+  {
+   "verb": "GET",
+   "path": "/obp/dynamic-endpoint/dynamic-resource-doc/registry/carbon-garden-query",
+   "source": "src/lib/registry/carbonGarden.ts",
+   "needles": [
+    "const QUERY_PREFIX = '/obp/dynamic-endpoint/dynamic-resource-doc/registry';",
+    "export const REGISTRY_CARBON_GARDEN_PATH = `${QUERY_PREFIX}/carbon-garden-query`;"
+   ],
+   "reads": [
+    "activities"
+   ],
+   "undocumented_endpoint": "dynamic resource doc (registry query), defined at run time",
+   "note": "Read with the user's access token."
+  },
+  {
+   "verb": "GET",
+   "path": "/obp/dynamic-endpoint/dynamic-resource-doc/registry/carbon-garden-parcels-query",
+   "source": "src/lib/registry/carbonGarden.ts",
+   "needles": [
+    "const QUERY_PREFIX = '/obp/dynamic-endpoint/dynamic-resource-doc/registry';",
+    "export const REGISTRY_CARBON_GARDEN_PARCELS_PATH = `${QUERY_PREFIX}/carbon-garden-parcels-query`;"
+   ],
+   "reads": [
+    "parcels"
+   ],
+   "undocumented_endpoint": "dynamic resource doc (registry query), defined at run time",
+   "note": "Read with the user's access token."
+  },
+  {
+   "verb": "GET",
+   "path": "/obp/dynamic-endpoint/dynamic-resource-doc/registry/carbon-garden-public-query",
+   "source": "src/lib/registry/carbonGarden.ts",
+   "needles": [
+    "const QUERY_PREFIX = '/obp/dynamic-endpoint/dynamic-resource-doc/registry';",
+    "export const REGISTRY_CARBON_GARDEN_PUBLIC_PATH = `${QUERY_PREFIX}/carbon-garden-public-query`;"
+   ],
+   "reads": [
+    "activities"
+   ],
+   "undocumented_endpoint": "dynamic resource doc (registry query), defined at run time",
+   "note": "Read without a token, for the public version."
+  },
+  {
+   "verb": "GET",
+   "path": "/obp/dynamic-endpoint/dynamic-resource-doc/registry/activity-practices-query",
+   "source": "src/lib/registry/carbonGarden.ts",
+   "needles": [
+    "readRows<GardenPracticeRow>(REGISTRY_ACTIVITY_PRACTICES_PATH, 'practices', accessToken)"
+   ],
+   "reads": [
+    "practices"
+   ],
+   "undocumented_endpoint": "dynamic resource doc (registry query), defined at run time",
+   "note": "Read unfiltered, by both versions of the Carbon Garden."
+  },
   {
    "verb": "GET",
    "path": "/obp/dynamic-entity/banks/BANK_ID/operator",
